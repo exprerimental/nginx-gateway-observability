@@ -1,0 +1,35 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: ngf-control-plane
+  namespace: nginx-gateway
+  labels:
+    app.kubernetes.io/name: nginx-gateway-fabric
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: nginx-gateway-fabric
+      app.kubernetes.io/instance: ngf
+  podMetricsEndpoints:
+  - port: metrics
+    path: /metrics
+    interval: 30s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: ngf-data-plane
+  namespace: nginx-gateway
+  labels:
+    app.kubernetes.io/name: ngf-gateway-nginx
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ngf-gateway-nginx
+      app.kubernetes.io/instance: ngf
+  podMetricsEndpoints:
+  - port: metrics
+    path: /metrics
+    interval: 30s

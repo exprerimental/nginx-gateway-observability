@@ -1,0 +1,32 @@
+# Merge this into the values of the `ngf` Helm release (nginx-gateway-fabric 2.6.0,
+# namespace nginx-gateway):
+#
+#   helm upgrade ngf oci://ghcr.io/nginx/charts/nginx-gateway-fabric \
+#     --version 2.6.0 -n nginx-gateway --reuse-values -f docs/ngf-helm-values-patch.yaml
+#
+# Why: the NginxProxy resource (ngf-proxy-config) renders from `nginx.config` in
+# chart values. The live NginxProxy was patched directly with kubectl (ipFamily,
+# rewriteClientIP, metrics, telemetry), so Helm does not own those fields. This
+# file makes the Helm values authoritative and identical to the live state, so
+# applying it is a no-op for the running data plane.
+#
+# Note: the release also carries a top-level `config:` key (dnsResolver, ipFamily)
+# which the 2.x chart ignores — the correct location is `nginx.config`. The
+# dnsResolver.disableIPv6 setting from those old values is NOT live on the
+# NginxProxy today and is intentionally omitted here; add it under nginx.config
+# if you still want it.
+nginx:
+  config:
+    ipFamily: ipv4
+    rewriteClientIP:
+      mode: ProxyProtocol
+      trustedAddresses:
+      - type: IPAddress
+        value: 10.10.0.254
+    metrics:
+      disable: false
+      port: 9113
+    telemetry:
+      exporter:
+        endpoint: ngf-otel-collector.nginx-gateway.svc.cluster.local:4317
+      serviceName: ngf

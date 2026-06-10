@@ -1,0 +1,200 @@
+apiVersion: gateway.nginx.org/v1alpha2
+kind: ObservabilityPolicy
+metadata:
+  name: ngf-tracing
+  namespace: ai-agent
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: ai-agent
+  tracing:
+    context: propagate
+    ratio: 100
+    strategy: ratio
+---
+apiVersion: gateway.nginx.org/v1alpha2
+kind: ObservabilityPolicy
+metadata:
+  name: ngf-tracing
+  namespace: argocd
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: argocd-server-argocd-apps-k8s-aizuddinzali-com
+  tracing:
+    context: propagate
+    ratio: 100
+    strategy: ratio
+---
+apiVersion: gateway.nginx.org/v1alpha2
+kind: ObservabilityPolicy
+metadata:
+  name: ngf-tracing
+  namespace: backstage
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: backstage
+  tracing:
+    context: propagate
+    ratio: 100
+    strategy: ratio
+---
+apiVersion: gateway.nginx.org/v1alpha2
+kind: ObservabilityPolicy
+metadata:
+  name: ngf-tracing
+  namespace: haproxy-health
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: healthcheck
+  tracing:
+    context: propagate
+    ratio: 100
+    strategy: ratio
+---
+apiVersion: gateway.nginx.org/v1alpha2
+kind: ObservabilityPolicy
+metadata:
+  name: ngf-tracing
+  namespace: headlamp
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: headlamp
+  tracing:
+    context: propagate
+    ratio: 100
+    strategy: ratio
+---
+apiVersion: gateway.nginx.org/v1alpha2
+kind: ObservabilityPolicy
+metadata:
+  name: ngf-tracing
+  namespace: keycloakx
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: keycloak-route
+  tracing:
+    context: propagate
+    ratio: 100
+    strategy: ratio
+---
+apiVersion: gateway.nginx.org/v1alpha2
+kind: ObservabilityPolicy
+metadata:
+  name: ngf-tracing
+  namespace: kube-prometheus-stack
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: kube-prometheus-stack-alertmanager
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: kube-prometheus-stack-grafana
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: kube-prometheus-stack-prometheus
+  tracing:
+    context: propagate
+    ratio: 100
+    strategy: ratio
+---
+apiVersion: gateway.nginx.org/v1alpha2
+kind: ObservabilityPolicy
+metadata:
+  name: ngf-tracing
+  namespace: kube-system
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: hubble-ui
+  tracing:
+    context: propagate
+    ratio: 100
+    strategy: ratio
+---
+apiVersion: gateway.nginx.org/v1alpha2
+kind: ObservabilityPolicy
+metadata:
+  name: ngf-tracing
+  namespace: langfuse
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: langfuse
+  tracing:
+    context: propagate
+    ratio: 100
+    strategy: ratio
+---
+apiVersion: gateway.nginx.org/v1alpha2
+kind: ObservabilityPolicy
+metadata:
+  name: ngf-tracing
+  namespace: llm
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: chatgpt
+  tracing:
+    context: propagate
+    ratio: 100
+    strategy: ratio
+---
+apiVersion: gateway.nginx.org/v1alpha2
+kind: ObservabilityPolicy
+metadata:
+  name: ngf-tracing
+  namespace: logging
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: kibana
+  tracing:
+    context: propagate
+    ratio: 100
+    strategy: ratio
+---
+apiVersion: gateway.nginx.org/v1alpha2
+kind: ObservabilityPolicy
+metadata:
+  name: ngf-tracing
+  namespace: registry-ui
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: registry-ui
+  tracing:
+    context: propagate
+    ratio: 100
+    strategy: ratio
+---
+apiVersion: gateway.nginx.org/v1alpha2
+kind: ObservabilityPolicy
+metadata:
+  name: ngf-tracing
+  namespace: wordpress
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: www-aizuddinzali-com
+  tracing:
+    context: propagate
+    ratio: 100
+    strategy: ratio
